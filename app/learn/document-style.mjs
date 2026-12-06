@@ -2,6 +2,7 @@
 // stylesheet) use the same class names as the shared frame: header, trail,
 // 42rem shell, bronze card, 65ch measure. React pages load those rules from
 // design-system.css, legal.css, and tripo-assets.css instead.
+import { SHELL_MENU_CSS } from "../site-nav.mjs";
 
 export const LEARN_DOCUMENT_CSS = `
 :root{
@@ -73,4 +74,4 @@ body{margin:0;background:var(--mf-page-bg);color:var(--mf-ivory);font-family:Int
   .mf-brand{height:54px}
   .mf-site-nav{flex:1 0 100%;height:44px}
 }
-`;
+${SHELL_MENU_CSS}`;

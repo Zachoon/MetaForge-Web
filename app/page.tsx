@@ -480,9 +480,8 @@ export default function Home() {
     );
   }
 
-  /* Top bar is the five sections. The rail only lists the open section's
-     own destinations, so Explore/Decks/Analyze/Database/Community never
-     repeat down the side. */
+  /* Top bar names the real destinations. The rail only lists what that
+     section still has underneath, so those labels are not repeated. */
   const siteSection: "explore" | "decks" | "analyze" =
     chamber === "refine" || (chamber === "workbench" && siteRail !== "overview")
       ? "analyze"
@@ -671,14 +670,25 @@ export default function Home() {
         </button>
         <nav className="forge-global-nav" aria-label="MetaForge">
           <button type="button" className={siteSection === "explore" ? "active" : ""} onClick={() => setChamber("entrance")}>Explore</button>
-          <button type="button" className={siteSection === "decks" ? "active" : ""} onClick={openPrivateArchive}>Decks</button>
-          <button type="button" className={siteSection === "analyze" ? "active" : ""} onClick={openAnalyze}>Analyze</button>
-          <Link href="/tools">Database</Link>
-          <a href="/decks">Community</a>
+          <button type="button" className={siteSection === "decks" ? "active" : ""} onClick={openPrivateArchive}>My Decks</button>
+          <button type="button" className={siteSection === "analyze" ? "active" : ""} onClick={openAnalyze}>Check a list</button>
+          <Link href="/tools">Tools</Link>
+          <Link href="/commanders">Guides</Link>
+          <Link href="/learn">Learn</Link>
         </nav>
         <details className="forge-menu">
           <summary><i>✦</i><span>Menu</span><b>⌄</b></summary>
           <div>
+            <nav className="forge-menu-sections" aria-label="Sections">
+              <button type="button" className="forge-menu-primary" onClick={() => setChamber("entrance")}>Explore</button>
+              <button type="button" className="forge-menu-primary" onClick={openPrivateArchive}>My Decks</button>
+              <button type="button" className="forge-menu-primary" onClick={openAnalyze}>Check a list</button>
+              <Link className="forge-menu-primary" href="/tools">Tools</Link>
+              <Link className="forge-menu-primary" href="/commanders">Guides</Link>
+              <Link className="forge-menu-primary" href="/learn">Learn</Link>
+              <Link className="forge-menu-primary" href="/academy">Academy</Link>
+              <a href="/decks">Browse decks</a>
+            </nav>
             <section aria-label="Text size">
               <small>TEXT SIZE</small>
               {(["compact", "comfortable", "large"] as ReadingSize[]).map((size, index) => (
@@ -697,15 +707,10 @@ export default function Home() {
       </header>
       <aside className="forge-global-rail" aria-label="Section">
         {siteSection === "explore" && (
-          <>
-            <Link href="/learn"><i aria-hidden="true">☰</i><span>Learn</span></Link>
-            <Link href="/academy"><i aria-hidden="true">✎</i><span>Academy</span></Link>
-            <Link href="/commanders"><i aria-hidden="true">♛</i><span>Commanders</span></Link>
-          </>
+          <Link href="/academy"><i aria-hidden="true">✎</i><span>Academy</span></Link>
         )}
         {siteSection === "decks" && (
           <>
-            <button type="button" className={chamber === "archive" ? "active" : ""} onClick={openPrivateArchive}><i className="forge-rail-cardback" aria-hidden="true">MF</i><span>My Decks</span></button>
             <button type="button" className={chamber === "commission" || chamber === "guided-build" || chamber === "forging" || chamber === "masterworks" ? "active" : ""} onClick={openBuild}><i aria-hidden="true">⚒</i><span>Build</span></button>
             <button type="button" className={chamber === "workbench" && siteRail === "overview" ? "active" : ""} onClick={openOverview}><i>⌂</i><span>Overview</span></button>
             {hasValidatedDeck && !guestMode && <button type="button" disabled={!publicReportSourceKey || publicReportStatus === "publishing"} onClick={() => publicReportUrl && publicReportGenerationId === publicReportSourceKey ? void navigator.clipboard.writeText(publicReportUrl) : setPublicReportPromptOpen(true)}><i>⌁</i><span>{publicReportStatus === "publishing" ? "Publishing" : publicReportStatus === "ready" && publicReportGenerationId === publicReportSourceKey ? "Link copied" : "Share"}</span></button>}

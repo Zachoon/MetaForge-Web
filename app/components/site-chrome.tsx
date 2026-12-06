@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EXPLORE_LINKS, TOP_NAV, type TopNavId } from "../site-nav";
+import { EXPLORE_LINKS, MENU_LINKS, TOP_NAV } from "../site-nav";
 import { SECONDARY_JOURNEY } from "../secondary-journey.mjs";
 import { TOOL_PAGES } from "../tools/data";
 
@@ -18,17 +18,30 @@ const DATABASE_LINKS = [
 
 const TOOL_SLUGS = new Set<string>(TOOL_PAGES.map((tool) => tool.slug));
 
-function sectionFor(current?: string): TopNavId {
+function topCurrentFor(current?: string): string {
   if (current === "tools" || (current && TOOL_SLUGS.has(current))) return "database";
-  if (current === "community") return "community";
+  if (current === "commanders" || current === "guides") return "guides";
+  if (current === "learn") return "learn";
   if (current === "decks") return "decks";
   if (current === "analyze") return "analyze";
-  return "explore";
+  if (current === "browse" || current === "community") return "browse";
+  if (!current || current === "explore") return "explore";
+  return "";
+}
+
+function railFor(current?: string) {
+  if (current === "tools" || (current && TOOL_SLUGS.has(current))) return DATABASE_LINKS;
+  if (!current || current === "explore" || current === "learn" || current === "academy" || current === "commanders" || current === "guides") {
+    return EXPLORE_LINKS;
+  }
+  return [];
 }
 
 export function SiteHeader({ current }: { current?: string }) {
-  const section = sectionFor(current);
-  const rail = section === "database" ? DATABASE_LINKS : section === "explore" ? EXPLORE_LINKS : [];
+  const topCurrent = topCurrentFor(current);
+  const rail = railFor(current);
+  const railHrefs = new Set<string>(rail.map((item) => item.href));
+  const menuRail = rail.filter((item) => !MENU_LINKS.some((entry) => entry.href === item.href) && !TOP_NAV.some((entry) => entry.href === item.href));
   return (
     <>
       <header className="mf-site-header">
@@ -38,14 +51,41 @@ export function SiteHeader({ current }: { current?: string }) {
         </Link>
         <nav className="mf-site-nav" aria-label="MetaForge">
           {TOP_NAV.map((item) => (
-            <Link key={item.id} href={item.href} aria-current={section === item.id ? "page" : undefined}>
+            <Link key={item.id} href={item.href} aria-current={topCurrent === item.id ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
         </nav>
+        <details className="mf-nav-menu">
+          <summary>Menu</summary>
+          <div>
+            <nav aria-label="Sections">
+              {TOP_NAV.map((item) => (
+                <Link key={item.id} className="mf-nav-menu-primary" href={item.href} aria-current={topCurrent === item.id ? "page" : undefined}>
+                  {item.label}
+                </Link>
+              ))}
+              {MENU_LINKS.map((item) => (
+                <Link
+                  key={item.id}
+                  className={railHrefs.has(item.href) ? "mf-nav-menu-section" : undefined}
+                  href={item.href}
+                  aria-current={topCurrent === item.id ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              {menuRail.map((item) => (
+                <Link key={item.id} className="mf-nav-menu-section" href={item.href} aria-current={current === item.id ? "page" : undefined}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </details>
       </header>
       {rail.length > 0 && (
-        <nav className="mf-section-rail" aria-label={section === "database" ? "Database" : "Explore"}>
+        <nav className="mf-section-rail" aria-label={topCurrent === "database" ? "Tools" : "Explore"}>
           {rail.map((item) => (
             <Link key={item.id} href={item.href} aria-current={current === item.id ? "page" : undefined}>
               <i aria-hidden="true">{item.icon}</i>

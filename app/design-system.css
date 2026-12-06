@@ -283,8 +283,8 @@ body {
   /* This rule has to follow the base link styles. A fade on the right
      edge, and 14px links with 8px padding, pushed Community past 375px. */
   .mf-site-nav a {
-    padding: 0 4px;
-    font-size: 13px;
+    padding: 0 10px;
+    font-size: 14px;
   }
 }
 
@@ -367,4 +367,91 @@ body {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+}
+
+/* Phone: one header row. Overflow and the section rail live in Menu
+   instead of a clipped tab row and a bar over the page. */
+.mf-nav-menu { position: relative; margin-left: auto; flex: 0 0 auto; }
+.mf-nav-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  color: var(--mf-ivory, #f3efe6);
+  font-size: 14px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.mf-nav-menu > summary::-webkit-details-marker { display: none; }
+.mf-nav-menu > div {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  right: 0;
+  width: min(280px, calc(100vw - 24px));
+  max-height: min(70vh, 480px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid rgba(243, 239, 230, 0.14);
+  border-radius: 0;
+  background: #101716;
+}
+.mf-nav-menu nav { display: grid; }
+.mf-nav-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-bottom: 0;
+  color: #f3efe6;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: normal;
+}
+.mf-nav-menu a[aria-current="page"] { color: #ef8e42; }
+.mf-nav-menu-primary,
+.mf-nav-menu-section { display: none; }
+.forge-menu .forge-menu-sections {
+  display: grid;
+  gap: 2px;
+  justify-content: stretch;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #303d38;
+}
+.forge-menu .forge-menu-sections a,
+.forge-menu .forge-menu-sections button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #f3efe6;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: none;
+}
+.forge-menu .forge-menu-sections .forge-menu-primary { display: none; }
+@media (max-width: 760px) {
+  .mf-site-header {
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 58px;
+    min-height: 58px;
+  }
+  .mf-site-nav { display: none; }
+  .mf-nav-menu-primary,
+  .mf-nav-menu-section { display: flex; }
+  .mf-section-rail { display: none; }
+  .legal-page {
+    padding-left: 16px;
+    padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+  }
+  .forge-menu .forge-menu-sections .forge-menu-primary { display: flex; }
 }

@@ -130,7 +130,7 @@ textarea,
 
 @media (max-width: 760px) {
   :root {
-    --mf-frame-top: calc(98px + env(safe-area-inset-top, 0px));
+    --mf-frame-top: calc(58px + env(safe-area-inset-top, 0px));
     --mf-frame-rail: calc(58px + env(safe-area-inset-bottom, 0px));
   }
   .great-forge > .forge-bar {
@@ -138,9 +138,13 @@ textarea,
     height: var(--mf-frame-top) !important;
     min-height: var(--mf-frame-top) !important;
     max-height: var(--mf-frame-top) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
     padding-top: env(safe-area-inset-top, 0px) !important;
     backdrop-filter: none !important;
   }
+  .forge-global-nav { display: none !important; }
+  .great-forge.chamber-entrance > .forge-global-rail { display: none !important; }
+  .great-forge.chamber-entrance { --mf-frame-rail: 0px; }
   .forge-bar .forge-brand { min-height: 44px; }
   .forge-bar > .forge-menu > summary {
     min-width: 44px !important;

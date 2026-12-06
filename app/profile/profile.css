@@ -1,6 +1,8 @@
 :root{--ink:#070b0d;--panel:#0d1517;--line:#2a3d3a;--teal:#6dddf0;--ember:#f49a45;--gold:#d2b06a;--paper:#e9f1ee;--muted:#829995}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 80% -5%,#123330 0,transparent 30%),var(--ink);color:var(--paper);font-family:Inter,Segoe UI,sans-serif}
+.profile-frame{min-height:100vh;padding-top:74px}
+.profile-frame>.mf-site-header{position:fixed;top:0;right:0;left:0;width:auto}
 .profile-page{width:min(1180px,calc(100% - 40px));margin:auto;padding:40px 0 80px}
 .profile-page>header{display:flex;align-items:center;gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
 .profile-brand{display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.14em}

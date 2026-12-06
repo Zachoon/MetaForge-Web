@@ -1,5 +1,6 @@
 import { LEARN_DOCUMENT_CSS } from "./document-style.mjs";
 import { secondaryJourneyMarkup } from "../secondary-journey.mjs";
+import { EXPLORE_LINKS, siteHeaderMarkup } from "../site-nav.mjs";
 import { learnArticleSchema } from "./catalog.mjs";
 import { categoryById } from "./policy.mjs";
 
@@ -29,21 +30,7 @@ export function articleDocument(article, related = []) {
   const categoryHref = article.category === "news" ? "/learn/news" : `/learn/category/${escapeHtml(article.category)}`;
   const categoryLabel = escapeHtml(category?.label || article.category);
   const body = `<main class="legal-page learn-page" data-learn-schema="1"${article.indexable ? "" : ` data-robots="noindex"`}>
-    <header class="mf-site-header">
-      <a class="mf-brand" href="/"><img src="/assets/brand/metaforge-mf-anvil.webp" alt="" width="34" height="34"><span>METAFORGE</span></a>
-      <nav class="mf-site-nav" aria-label="MetaForge">
-        <a href="/" aria-current="page">Explore</a>
-        <a href="/?intent=decks">Decks</a>
-        <a href="/deck-check">Analyze</a>
-        <a href="/tools">Database</a>
-        <a href="/decks">Community</a>
-      </nav>
-    </header>
-    <nav class="mf-section-rail" aria-label="Explore">
-      <a href="/learn" aria-current="page"><i aria-hidden="true">☰</i><span>Learn</span></a>
-      <a href="/academy"><i aria-hidden="true">✎</i><span>Academy</span></a>
-      <a href="/commanders"><i aria-hidden="true">♛</i><span>Commanders</span></a>
-    </nav>
+    ${siteHeaderMarkup({ current: "learn", rail: EXPLORE_LINKS })}
     <div class="legal-shell">
       <div class="mf-trail">
         <nav class="mf-crumbs" aria-label="Breadcrumb"><ol>
