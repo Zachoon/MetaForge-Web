@@ -41,8 +41,8 @@ textarea,
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 10px 12px;
-    font-size: 13px;
+    padding: 10px 14px;
+    font-size: 14px;
   }
   .chamber-commission .back-link,
   .back-link {
@@ -232,25 +232,34 @@ textarea,
 
 @media (max-width: 760px) {
   .privacy-choice {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 10px;
-    width: min(760px, calc(100% - 16px));
-    padding: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: auto;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    bottom: 0;
   }
   body:has(.great-forge) .privacy-choice { bottom: calc(var(--mf-frame-rail) + 8px); }
-  .privacy-choice span { font-size: 13px; line-height: 1.4; }
-  .privacy-choice footer { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; height: fit-content !important; }
-  .privacy-choice footer a { grid-column: 1 / -1; justify-content: center; }
+  .privacy-choice b,
+  .privacy-choice span { font-size: 14px; line-height: 1.35; }
+  .privacy-choice footer { display: flex !important; flex-wrap: wrap; gap: 8px; height: auto !important; }
+  body:has(.privacy-choice) .chamber-entrance .entrance-copy { padding-bottom: 96px; }
+  .chamber-entrance .entrance-actions > .entrance-begin {
+    min-height: 44px !important;
+    width: fit-content;
+    padding: 13px 20px !important;
+  }
   .privacy-choice button,
   .privacy-choice a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 10px 12px;
-    font-size: 13px;
+    padding: 10px 14px;
+    font-size: 14px;
   }
 }
 
