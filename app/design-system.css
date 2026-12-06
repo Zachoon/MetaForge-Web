@@ -128,8 +128,9 @@ body {
 }
 .mf-brand img {
   display: block;
-  width: 34px;
+  width: auto;
   height: 34px;
+  aspect-ratio: 560 / 375;
   object-fit: contain;
 }
 .mf-site-nav {

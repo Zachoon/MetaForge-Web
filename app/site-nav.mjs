@@ -49,7 +49,7 @@ export function siteHeaderMarkup({ current = "", rail = [] } = {}) {
   const railHtml = rail.length
     ? `<nav class="mf-section-rail" aria-label="Section">${rail.map((item) => `<a href="${esc(item.href)}"${item.id === current ? ` aria-current="page"` : ""}><i aria-hidden="true">${item.icon || "·"}</i><span>${esc(item.label)}</span></a>`).join("")}</nav>`
     : "";
-  return `<header class="mf-site-header"><a class="mf-brand" href="/"><img src="/assets/brand/metaforge-mf-anvil.webp" alt="" width="34" height="34"><span>METAFORGE</span></a><nav class="mf-site-nav" aria-label="MetaForge">${top}</nav><details class="mf-nav-menu"><summary>Menu</summary><div><nav aria-label="Sections">${menu}</nav></div></details></header>${railHtml}`;
+  return `<header class="mf-site-header"><a class="mf-brand" href="/"><img src="/assets/brand/metaforge-mf-anvil.webp" alt="MetaForge anvil" width="51" height="34"><span>METAFORGE</span></a><nav class="mf-site-nav" aria-label="MetaForge">${top}</nav><details class="mf-nav-menu"><summary>Menu</summary><div><nav aria-label="Sections">${menu}</nav></div></details></header>${railHtml}`;
 }
 
 // Phone: the inline row is hidden (it clipped) and the section rail is not

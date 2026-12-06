@@ -46,7 +46,7 @@ export function SiteHeader({ current }: { current?: string }) {
     <>
       <header className="mf-site-header">
         <Link className="mf-brand legal-brand" href="/">
-          <img src="/assets/brand/metaforge-mf-anvil.webp" alt="" width={34} height={34} />
+          <img src="/assets/brand/metaforge-mf-anvil.webp" alt="MetaForge anvil" width={51} height={34} />
           <span>METAFORGE</span>
         </Link>
         <nav className="mf-site-nav" aria-label="MetaForge">

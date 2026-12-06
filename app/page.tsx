@@ -661,8 +661,9 @@ export default function Home() {
           <img
             className="forge-brand-logo"
             src="/assets/brand/metaforge-mf-anvil.webp"
-            alt=""
-            aria-hidden="true"
+            alt="MetaForge anvil"
+            width={51}
+            height={34}
           />
           <span>
             METAFORGE<small>THE GREAT FORGE</small>

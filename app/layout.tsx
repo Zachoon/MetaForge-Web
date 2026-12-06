@@ -10,6 +10,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
+  themeColor: "#070908",
 };
 
 export function generateMetadata(): Metadata {
@@ -29,7 +30,13 @@ export function generateMetadata(): Metadata {
     alternates: { canonical: "/" },
     robots: { index: true, follow: true },
     category: "games",
-    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
+      ],
+      shortcut: "/favicon.ico",
+    },
     openGraph: { title, description, type: "website", url: "/", siteName: "MetaForge", locale: "en_US", images: [{ url: "/og.png", width: 1200, height: 630, alt: "MetaForge — collaborative MTG deck coaching" }] },
     twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   };
