@@ -244,8 +244,17 @@ textarea,
   }
   body:has(.great-forge) .privacy-choice { bottom: calc(var(--mf-frame-rail) + 8px); }
   .privacy-choice b,
-  .privacy-choice span { font-size: 14px; line-height: 1.35; }
-  .privacy-choice footer { display: flex !important; flex-wrap: wrap; gap: 8px; height: auto !important; }
+  .privacy-choice span,
+  .privacy-choice a { font-size: 14px; line-height: 1.35; }
+  .privacy-choice div > p > a { min-height: 44px; padding: 8px 0; border: 0; background: transparent; }
+  .privacy-choice span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .privacy-choice footer { display: flex !important; flex-wrap: nowrap !important; gap: 8px; width: 100%; height: auto !important; }
+  .privacy-choice footer button { flex: 1 1 0 !important; min-width: 0; white-space: normal; }
   body:has(.privacy-choice) .chamber-entrance .entrance-copy { padding-bottom: 96px; }
   .chamber-entrance .entrance-actions > .entrance-begin {
     min-height: 44px !important;
