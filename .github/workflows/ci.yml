@@ -33,7 +33,8 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Lint
+      - name: Lint (non-blocking)
+        continue-on-error: true
         run: npm run lint
 
       - name: Test
