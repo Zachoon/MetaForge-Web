@@ -1,13 +1,73 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { ManaRow, SetMark } from "../mana-symbols";
 import { HeroAnvil } from "../hero-anvil";
 import { SecondaryJourney } from "../site-chrome";
+import type { MotionMode } from "./forge-ceremony";
 import { ForgeRune } from "./forge-motion-flourishes";
 import { PlayerCompassCard } from "./player-compass-card";
 import { SampleWalkthrough } from "./sample-walkthrough";
 import { useForgeSession } from "../../forge-session-context";
+
+// The still forge is the first paint. The ember and aperture films are about
+// 3MB, so they stay out of the document until a real gesture. Reduced motion
+// never mounts them. A pointer move or a scroll does not count: those happen
+// while someone is only reading.
+const FILM_GESTURES = ["pointerdown", "keydown"] as const;
+
+function EntranceFilms({ motionMode }: { motionMode: MotionMode }) {
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    if (motionMode !== "full") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const arm = () => setArmed(true);
+    for (const name of FILM_GESTURES) window.addEventListener(name, arm, { passive: true });
+    return () => {
+      for (const name of FILM_GESTURES) window.removeEventListener(name, arm);
+    };
+  }, [motionMode]);
+
+  if (motionMode !== "full" || !armed) return null;
+
+  return (
+    <>
+      <video
+        className="entrance-ember-film"
+        src="/assets/forge/vfx/entrance-embers.mp4"
+        poster="/forge-hero.webp"
+        preload="none"
+        // React's video typings omit this hint. The browser still honors it.
+        // @ts-expect-error fetchPriority is valid on HTML video elements.
+        fetchPriority="low"
+        autoPlay
+        loop
+        muted
+        playsInline
+      />
+      <video
+        className="entrance-aperture-film"
+        preload="none"
+        // @ts-expect-error fetchPriority is valid on HTML video elements.
+        fetchPriority="low"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
+        {/* Phones never select this source, so the second film neither
+            downloads nor autoplays. Wider screens still play it. */}
+        <source
+          src="/assets/forge/vfx/entrance-aperture.mp4"
+          type="video/mp4"
+          media="(min-width: 761px)"
+        />
+      </video>
+    </>
+  );
+}
 
 export function EntranceChamber() {
   const {
@@ -109,37 +169,7 @@ export function EntranceChamber() {
       </div>
       <div className="entrance-visual" aria-label="The Great Forge, ever-burning">
         <div className="entrance-living-forge" aria-hidden="true">
-          <video
-            className="entrance-ember-film"
-            src="/assets/forge/vfx/entrance-embers.mp4"
-            poster="/forge-hero.webp"
-            preload="metadata"
-            // React's video typings omit this hint. The browser still honors it.
-            // @ts-expect-error fetchPriority is valid on HTML video elements.
-            fetchPriority="low"
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
-          <video
-            className="entrance-aperture-film"
-            preload="none"
-            // @ts-expect-error fetchPriority is valid on HTML video elements.
-            fetchPriority="low"
-            autoPlay
-            loop
-            muted
-            playsInline
-          >
-            {/* Phones never select this source, so the second film neither
-                downloads nor autoplays. Wider screens still play it. */}
-            <source
-              src="/assets/forge/vfx/entrance-aperture.mp4"
-              type="video/mp4"
-              media="(min-width: 761px)"
-            />
-          </video>
+          <EntranceFilms motionMode={motionMode} />
           <span className="entrance-furnace-bloom" />
           <span className="entrance-heat-lens" />
           <span className="entrance-forge-rails" />
