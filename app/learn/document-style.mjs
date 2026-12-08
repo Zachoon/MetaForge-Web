@@ -37,7 +37,7 @@ body{margin:0;background:var(--mf-page-bg);color:var(--mf-ivory);font-family:Int
 .mf-section-rail a{display:grid;min-height:68px;padding:10px 8px;place-items:center;border-left:2px solid transparent;color:#cbbba6;font-size:11px;font-weight:700;line-height:1.15;text-align:center;text-decoration:none}
 .mf-section-rail i{color:#e0b56a;font:normal 18px/1 system-ui;font-style:normal}
 .mf-section-rail a[aria-current="page"]{border-left-color:var(--mf-ornament);color:var(--mf-ivory)}
-.mf-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--mf-ivory);font-weight:800;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
+.mf-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#f3efe6;font:400 16px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
 .mf-brand img{display:block;width:auto;height:34px;aspect-ratio:560/375;object-fit:contain}
 .mf-site-nav{display:flex;min-width:0;flex:1 1 auto;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
 .mf-site-nav a{display:inline-flex;flex:0 0 auto;align-items:center;min-height:44px;padding:0 8px;border-bottom:2px solid transparent;color:#d9cbb8;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
