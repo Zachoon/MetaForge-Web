@@ -1,4 +1,5 @@
 import { guestCompleteLimit, guestIdFromClaimToken, guidedIdentity, type GuidedIdentity, type GuidedIdentityEnv } from "./guided-identity";
+import { cookieValue } from "./guest-session";
 import { targetDeckSize } from "./forge-result-validator.mjs";
 import { finishGate } from "../app/guided-finish.mjs";
 import { checkRateLimit, readJsonWithLimit } from "./api-hardening";
@@ -20,9 +21,17 @@ const publicRow = (row: Row | null, identity: GuidedIdentity) => ({
   result: row?.result_json ? JSON.parse(row.result_json) : null,
 });
 
+const emptyGuest = { owner: null, guest: true, revision: 0, phase: "cleared", updatedAt: null, draft: null, result: null };
+
 export async function handleGuidedDraft(request: Request, env: Env): Promise<Response> {
   const identity = await guidedIdentity(request, env);
-  if (!identity) return json({ error: "Sign in, or start a guided build, to save or resume it." }, 401);
+  // A first visit has no account and no guest cookie. Reading that is an empty
+  // draft, not an error: the homepage must not log a 401 before anyone builds.
+  // Nothing is minted here. A bad cookie and every write still require a session.
+  if (!identity) {
+    if (request.method === "GET" && !cookieValue(request)) return json(emptyGuest);
+    return json({ error: "Sign in, or start a guided build, to save or resume it." }, 401);
+  }
   const key = identity.key;
   if (request.method === "GET") return json(publicRow(await load(env, key), identity));
   if (request.method !== "PUT" && request.method !== "DELETE") return json({ error: "Method not allowed" }, 405);
