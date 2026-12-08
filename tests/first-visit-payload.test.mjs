@@ -22,7 +22,15 @@ test("the shell keeps Newsreader, Inter, and Anton without a render-blocking fon
   assert.match(layout, /this\.media="all"/);
 });
 
-test("entrance films stay authored motion and do not outrank first paint", () => {
+test("entrance films stay authored motion and wait for a gesture before they download", () => {
+  assert.match(entrance, /function EntranceFilms/);
+  assert.match(entrance, /if \(motionMode !== "full" \|\| !armed\) return null/);
+  assert.match(entrance, /pointerdown/);
+  assert.match(entrance, /keydown/);
+  assert.match(entrance, /prefers-reduced-motion: reduce/);
+  assert.match(entrance, /<EntranceFilms motionMode=\{motionMode\} \/>/);
+  assert.match(entrance, /preload="none"/);
+  assert.doesNotMatch(entrance, /preload="metadata"|preload="auto"/);
   assert.match(entrance, /autoPlay/);
   assert.match(entrance, /playsInline/);
   assert.match(entrance, /fetchPriority="low"/);
