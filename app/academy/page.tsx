@@ -5,6 +5,38 @@ import { NEW_ACADEMY_GUIDES } from "./guides-data";
 import { PageTrail, SiteHeader } from "../components/site-chrome";
 import { ForgeProp } from "../components/tripo-assets";
 
+// Existing forge props, one per topic, so the index is not the same tome
+// on every row. Neighbors that would share a prop step to the next one.
+const TOPIC_PROPS = [
+  ["cast-my-spells", "crystal"],
+  ["mana", "crystal"],
+  ["land", "crystal"],
+  ["ramp", "crystal"],
+  ["color", "crystal"],
+  ["curve", "crystal"],
+  ["interaction", "hammer"],
+  ["removal", "hammer"],
+  ["wipe", "hammer"],
+  ["lose", "hammer"],
+  ["card", "tome"],
+  ["draw", "tome"],
+  ["tutor", "tome"],
+  ["build", "anvil"],
+  ["evaluat", "anvil"],
+  ["power", "anvil"],
+  ["token", "anvil"],
+  ["trying-to-do", "anvil"],
+  ["slowly", "anvil"],
+] as const;
+const PROP_CYCLE = ["crystal", "hammer", "anvil", "tome"] as const;
+
+function academyProp(href: string, previous?: (typeof PROP_CYCLE)[number]) {
+  const hit = TOPIC_PROPS.find(([needle]) => href.includes(needle));
+  let kind: (typeof PROP_CYCLE)[number] = hit?.[1] ?? "anvil";
+  if (kind === previous) kind = PROP_CYCLE[(PROP_CYCLE.indexOf(kind) + 1) % PROP_CYCLE.length];
+  return kind;
+}
+
 export const metadata: Metadata = {
   title: "MetaForge Academy — Commander Deckbuilding Guides",
   description: "Plain-language guides to real Commander deckbuilding problems — why spells get stuck in hand, and how to investigate your own deck.",
@@ -79,16 +111,20 @@ export default function AcademyIndex() {
           <section>
             <h2>What&rsquo;s happening in your games?</h2>
             <ul className="academy-thought-list">
-              {GUIDES.map((guide) => (
-                <li key={guide.href}>
-                  <a href={guide.href}>
-                    <ForgeProp kind="tome" size={44} />
-                    <strong>&ldquo;{guide.thought}&rdquo;</strong>
-                    <span>{guide.title}</span>
-                    <p>{guide.description}</p>
-                  </a>
-                </li>
-              ))}
+              {GUIDES.map((guide, index) => {
+                let prior: (typeof PROP_CYCLE)[number] | undefined;
+                for (let i = 0; i < index; i += 1) prior = academyProp(GUIDES[i].href, prior);
+                return (
+                  <li key={guide.href}>
+                    <a href={guide.href}>
+                      <ForgeProp kind={academyProp(guide.href, prior)} size={72} />
+                      <strong>&ldquo;{guide.thought}&rdquo;</strong>
+                      <span>{guide.title}</span>
+                      <p>{guide.description}</p>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         </article>

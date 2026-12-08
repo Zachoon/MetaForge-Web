@@ -2094,7 +2094,8 @@ export function useForgeSessionState() {
           if (guestMode) return null;
           throw error;
         });
-        if (!account) return;
+        // An anonymous read has no owner. Do not mark the account connected.
+        if (!account?.owner) return;
         if (account.guestClaimToken) setGuestGuidedClaimToken(account.guestClaimToken);
         if (cancelled) return;
         guidedOwnerRef.current = account.owner;

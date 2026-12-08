@@ -262,14 +262,16 @@ test("a worker article uses the shared frame, not a separate shell", () => {
   const html = articleDocument(seedArticles()[0], []);
   assert.match(html, /class="mf-site-header"/);
   const topNav = html.match(/<nav class="mf-site-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
-  assert.match(topNav, /<a href="\/" aria-current="page">Explore<\/a>/);
-  assert.match(topNav, /href="\/tools">Database</);
-  assert.match(topNav, /Decks/);
-  assert.match(topNav, /Analyze/);
-  assert.match(topNav, /Community/);
-  assert.doesNotMatch(topNav, />Learn</);
+  assert.match(topNav, /<a href="\/learn" aria-current="page">Learn<\/a>/);
+  assert.match(topNav, /href="\/tools">Tools</);
+  assert.match(topNav, /My Decks/);
+  assert.match(topNav, /Check a list/);
+  assert.match(topNav, /Guides/);
+  assert.doesNotMatch(topNav, /Community/);
+  assert.doesNotMatch(topNav, /Database/);
   assert.doesNotMatch(topNav, /Premium/);
-  assert.match(html, /<a href="\/learn" aria-current="page"><i aria-hidden="true">☰<\/i><span>Learn<\/span><\/a>/);
+  assert.match(html, /<a href="\/academy"><i aria-hidden="true">✎<\/i><span>Academy<\/span><\/a>/);
+  assert.doesNotMatch(html, /<span>Learn<\/span>/);
   assert.match(html, /class="legal-shell"/);
   assert.match(html, /class="legal-card"/);
   assert.match(html, /aria-label="Breadcrumb"/);
@@ -279,12 +281,14 @@ test("a worker article uses the shared frame, not a separate shell", () => {
   assert.doesNotMatch(html, /learn-brand|learn-shell/);
 });
 
-test("the reading-page nav does not fade the last label off a phone", async () => {
+test("the reading-page nav collapses into a menu on a phone", async () => {
   const css = await read("../app/design-system.css");
-  const phone = css.slice(css.indexOf("@media (max-width: 760px)"));
+  const phone = css.slice(css.lastIndexOf("@media (max-width: 760px)"));
   assert.doesNotMatch(phone, /mask-image/);
-  assert.match(phone, /\.mf-site-nav a\s*\{[^}]*padding:\s*0 4px/);
-  assert.match(phone, /font-size:\s*13px/);
+  assert.match(phone, /\.mf-site-nav\s*\{[^}]*display:\s*none/);
+  assert.match(phone, /\.mf-nav-menu-primary,[\s\S]*?\.mf-nav-menu-section\s*\{[^}]*display:\s*flex/);
+  assert.match(phone, /\.mf-section-rail\s*\{[^}]*display:\s*none/);
+  assert.doesNotMatch(css, /padding:\s*0 4px/);
 });
 
 test("a failed robots fetch is recorded and does not request the feed", async () => {

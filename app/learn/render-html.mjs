@@ -1,5 +1,6 @@
 import { LEARN_DOCUMENT_CSS } from "./document-style.mjs";
 import { secondaryJourneyMarkup } from "../secondary-journey.mjs";
+import { EXPLORE_LINKS, siteHeaderMarkup } from "../site-nav.mjs";
 import { learnArticleSchema } from "./catalog.mjs";
 import { categoryById } from "./policy.mjs";
 
@@ -29,21 +30,7 @@ export function articleDocument(article, related = []) {
   const categoryHref = article.category === "news" ? "/learn/news" : `/learn/category/${escapeHtml(article.category)}`;
   const categoryLabel = escapeHtml(category?.label || article.category);
   const body = `<main class="legal-page learn-page" data-learn-schema="1"${article.indexable ? "" : ` data-robots="noindex"`}>
-    <header class="mf-site-header">
-      <a class="mf-brand" href="/"><img src="/assets/brand/metaforge-mf-anvil.webp" alt="" width="34" height="34"><span>METAFORGE</span></a>
-      <nav class="mf-site-nav" aria-label="MetaForge">
-        <a href="/" aria-current="page">Explore</a>
-        <a href="/?intent=decks">Decks</a>
-        <a href="/deck-check">Analyze</a>
-        <a href="/tools">Database</a>
-        <a href="/decks">Community</a>
-      </nav>
-    </header>
-    <nav class="mf-section-rail" aria-label="Explore">
-      <a href="/learn" aria-current="page"><i aria-hidden="true">☰</i><span>Learn</span></a>
-      <a href="/academy"><i aria-hidden="true">✎</i><span>Academy</span></a>
-      <a href="/commanders"><i aria-hidden="true">♛</i><span>Commanders</span></a>
-    </nav>
+    ${siteHeaderMarkup({ current: "learn", rail: EXPLORE_LINKS })}
     <div class="legal-shell">
       <div class="mf-trail">
         <nav class="mf-crumbs" aria-label="Breadcrumb"><ol>
@@ -72,5 +59,5 @@ export function articleDocument(article, related = []) {
     </div>
   </main>
   ${schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`).join("")}`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(article.title)} | MetaForge Learn</title><meta name="description" content="${escapeHtml(article.description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${canonical}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(article.title)}"><meta property="og:description" content="${escapeHtml(article.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://metaforge.gg/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(article.title)}"><meta name="twitter:description" content="${escapeHtml(article.description)}"><meta name="twitter:image" content="https://metaforge.gg/og.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap" media="print" onload="this.media='all'"><style>${LEARN_DOCUMENT_CSS}</style></head><body>${body}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070908"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>${escapeHtml(article.title)} | MetaForge Learn</title><meta name="description" content="${escapeHtml(article.description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${canonical}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(article.title)}"><meta property="og:description" content="${escapeHtml(article.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://metaforge.gg/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(article.title)}"><meta name="twitter:description" content="${escapeHtml(article.description)}"><meta name="twitter:image" content="https://metaforge.gg/og.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap" media="print" onload="this.media='all'"><style>${LEARN_DOCUMENT_CSS}</style></head><body>${body}</body></html>`;
 }

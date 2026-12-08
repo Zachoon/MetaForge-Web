@@ -34,20 +34,20 @@ test("the mockup navigation frame is site-level rather than deck-only", async ()
   assert.match(page, /className="forge-global-rail"/);
   // Working destinations only. Learn is a nav slot for the articles section.
   // Premium stays absent, and the search box stays unwired.
-  assert.match(page, /<a href="\/decks">Community<\/a>/);
+  assert.match(page, /<a href="\/decks">Browse decks<\/a>/);
   assert.match(page, /href="\/commanders"/);
-  assert.match(page, /<span>Commanders<\/span>/);
+  assert.match(page, />Guides</);
   assert.match(page, /href="\/academy"/);
   assert.match(page, /<span>Academy<\/span>/);
   assert.match(page, /href="\/learn"/);
-  assert.match(page, /<span>Learn<\/span>/);
+  assert.match(page, />Learn</);
   assert.match(page, /<span>Build<\/span>/);
-  assert.match(page, /href="\/tools">Database</);
+  assert.match(page, /href="\/tools">Tools</);
   assert.doesNotMatch(page, />Premium<\/button>/);
   assert.doesNotMatch(page, /Premium/);
   assert.doesNotMatch(page, /className="coming-soon" disabled/);
   assert.doesNotMatch(page, /className="forge-global-search"/);
-  assert.equal([...page.matchAll(/>Explore<\/button>/g)].length, 1);
+  assert.equal([...page.matchAll(/<nav className="forge-global-nav"[\s\S]*?>Explore<\/button>/g)].length, 1);
   assert.equal([...page.matchAll(/<span>Decklist<\/span>/g)].length, 1);
   assert.doesNotMatch(page, /className="masterwork-shell-top"/);
   assert.doesNotMatch(page, /className="masterwork-shell-rail"/);
@@ -85,9 +85,9 @@ test("Explore/home scrolls the document; saved Masterworks live on Decks", async
   assert.match(page, /\{chamber === "archive" && <ArchiveChamber \/>\}/);
   assert.match(archiveChamber, /className="masterwork-archive"/);
   assert.match(archiveChamber, /className="masterwork-history"/);
-  // Decks is a top section. My Decks is the rail item for that section.
-  assert.match(page, /<nav className="forge-global-nav"[\s\S]*?onClick=\{openPrivateArchive\}>Decks<\/button>[\s\S]*?<\/nav>/);
-  assert.match(page, /onClick=\{openPrivateArchive\}><i className="forge-rail-cardback" aria-hidden="true">MF<\/i><span>My Decks<\/span><\/button>/);
+  // My Decks is the top section. The rail does not repeat that label.
+  assert.match(page, /<nav className="forge-global-nav"[\s\S]*?onClick=\{openPrivateArchive\}>My Decks<\/button>[\s\S]*?<\/nav>/);
+  assert.doesNotMatch(page, /<span>My Decks<\/span>/);
   assert.doesNotMatch(page, /<span>Decks<\/span>/);
   assert.match(frame, /\.great-forge\.chamber-entrance\{height:auto!important;min-height:100svh!important;overflow:visible!important\}/);
   assert.match(frame, /\.great-forge\.chamber-archive\{height:100svh!important;overflow:hidden!important\}/);
@@ -99,11 +99,12 @@ test("Explore/home scrolls the document; saved Masterworks live on Decks", async
 // "workbench", setActiveForgeChapter 2, setSiteRail "analysis") — the
 // same class of duplication the "Decks lives once" test above already
 // guards against for the archive chamber, just missed for Analysis.
-test("Analyze lives once, in the top nav — the rail does not repeat it", async () => {
+test("Check a list lives once, in the top nav — the rail does not repeat it", async () => {
   const page = await read("app/page.tsx");
-  assert.match(page, /<nav className="forge-global-nav"[\s\S]*?>Analyze<\/button>[\s\S]*?<\/nav>/);
+  assert.match(page, /<nav className="forge-global-nav"[\s\S]*?>Check a list<\/button>[\s\S]*?<\/nav>/);
   assert.doesNotMatch(page, /<span>Analysis<\/span>/);
   assert.doesNotMatch(page, /<span>Analyze<\/span>/);
+  assert.doesNotMatch(page, /<span>Check a list<\/span>/);
   assert.equal([...page.matchAll(/setActiveForgeChapter\(2\); setSiteRail\("analysis"\);/g)].length, 1);
 });
 

@@ -47,7 +47,10 @@ test('draft validation rejects malformed completion and payload preserves picks 
 });
 test('account isolation, revision conflicts and discard tombstones',async()=>{
   const env=environment(); assert.equal((await save(env)).status,200);
-  assert.equal((await api.handleGuidedDraft(request('GET',null,null),env)).status,401);
+  const anonymous = await api.handleGuidedDraft(request('GET',null,null),env);
+  assert.equal(anonymous.status,200);
+  assert.equal((await anonymous.json()).draft,null);
+  assert.equal(anonymous.headers.get('set-cookie'),null);
   assert.equal((await (await api.handleGuidedDraft(request('GET',null,'bob'),env)).json()).draft,null);
   assert.equal((await save(env,draft(),0)).status,409);
   assert.equal((await api.handleGuidedDraft(request('DELETE',{baseRevision:1}),env)).status,200);
@@ -140,7 +143,10 @@ test('a guest saves and resumes a guided draft under their signed cookie only',a
   assert.equal(mine.owner,'guest'); assert.equal(mine.guest,true); assert.deepEqual(mine.draft.session.accepted,['Sol Ring']);
   assert.match(mine.guestClaimToken,new RegExp(`^${guestId}\\.`));
   assert.equal((await api.handleGuidedDraft(guestRequest('GET',null,`mf_guest=${guestId}.forged`),env)).status,401,'a forged cookie is not a session');
-  assert.equal((await api.handleGuidedDraft(guestRequest('GET',null,null),env)).status,401);
+  const cold = await api.handleGuidedDraft(guestRequest('GET',null,null),env);
+  assert.equal(cold.status,200);
+  assert.equal((await cold.json()).draft,null);
+  assert.equal(cold.headers.get('set-cookie'),null);
   assert.equal(env.sqlite.prepare('SELECT user_key FROM guided_drafts').get().user_key,`guest:${guestId}`);
 });
 test('signing in claims the guest build into the account, once, and never over an unfinished account build',async()=>{

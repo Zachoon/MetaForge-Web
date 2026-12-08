@@ -2,6 +2,7 @@
 // stylesheet) use the same class names as the shared frame: header, trail,
 // 42rem shell, bronze card, 65ch measure. React pages load those rules from
 // design-system.css, legal.css, and tripo-assets.css instead.
+import { SHELL_MENU_CSS } from "../site-nav.mjs";
 
 export const LEARN_DOCUMENT_CSS = `
 :root{
@@ -37,7 +38,7 @@ body{margin:0;background:var(--mf-page-bg);color:var(--mf-ivory);font-family:Int
 .mf-section-rail i{color:#e0b56a;font:normal 18px/1 system-ui;font-style:normal}
 .mf-section-rail a[aria-current="page"]{border-left-color:var(--mf-ornament);color:var(--mf-ivory)}
 .mf-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#f3efe6;font:400 16px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
-.mf-brand img{display:block;width:34px;height:34px;object-fit:contain}
+.mf-brand img{display:block;width:auto;height:34px;aspect-ratio:560/375;object-fit:contain}
 .mf-site-nav{display:flex;min-width:0;flex:1 1 auto;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
 .mf-site-nav a{display:inline-flex;flex:0 0 auto;align-items:center;min-height:44px;padding:0 8px;border-bottom:2px solid transparent;color:#d9cbb8;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .mf-site-nav a[aria-current="page"]{border-bottom-color:var(--mf-ornament);color:var(--mf-ivory)}
@@ -73,4 +74,4 @@ body{margin:0;background:var(--mf-page-bg);color:var(--mf-ivory);font-family:Int
   .mf-brand{height:54px}
   .mf-site-nav{flex:1 0 100%;height:44px}
 }
-`;
+${SHELL_MENU_CSS}`;

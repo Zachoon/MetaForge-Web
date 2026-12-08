@@ -3,7 +3,7 @@ import "../legal.css";
 import "./commanders.css";
 import { COMMANDER_GUIDES } from "./data.mjs";
 import { PageTrail, SiteHeader } from "../components/site-chrome";
-import { ForgeProp } from "../components/tripo-assets";
+import { cardImage } from "../card-art";
 
 export const metadata: Metadata = {
   title: "Commander Deck Guides | MetaForge",
@@ -34,7 +34,13 @@ export default function CommandersIndex() {
               {COMMANDER_GUIDES.map((entry) => (
                 <li key={entry.slug}>
                   <a href={`/commanders/${entry.slug}`}>
-                    <ForgeProp kind="tome" size={44} />
+                    <img
+                      className="commander-guide-art"
+                      src={entry.card.image_uris?.normal || cardImage(entry.card.name)}
+                      alt=""
+                      width={140}
+                      height={195}
+                    />
                     <strong>{entry.card.name}</strong>
                     <p>{entry.tagline}</p>
                   </a>

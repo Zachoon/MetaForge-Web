@@ -18,7 +18,9 @@ test("the site wordmark is ivory Anton on the forge, the content pages, learn, a
   assert.match(learn, /\.mf-brand\{[^}]*color:#f3efe6;/);
   assert.match(learn, wordmark);
   assert.match(learnHtml, /family=Anton/);
-  assert.match(decks, /\.brand\{font:400 16px\/1 Anton,Impact,"Arial Narrow",sans-serif;[^}]*color:#f3efe6;/);
+  assert.match(decks, /\.mf-brand\{[^}]*font:400 16px\/1 Anton,Impact,"Arial Narrow",sans-serif;[^}]*letter-spacing:\.08em;/);
+  assert.match(decks, /\.mf-brand\{[^}]*color:#f3efe6;/);
   assert.match(decks, /family=Anton/);
-  assert.doesNotMatch(decks, /\.brand\{font-weight:900/);
+  assert.match(decks, /siteHeaderMarkup\(\{ current: "browse" \}\)/);
+  assert.doesNotMatch(decks, /\.mf-brand\{[^}]*font-weight:800/);
 });
