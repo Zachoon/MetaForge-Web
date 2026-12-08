@@ -16,7 +16,8 @@ const session = await read("../app/forge-session-context.tsx");
 test("the homepage has one Start with your commander action, the guided picker", () => {
   const titles = entrance.match(/Start with your commander/g) || [];
   assert.deepEqual(titles, ["Start with your commander"]);
-  assert.match(entrance, /title="Start with your commander"/);
+  assert.match(entrance, /<strong>Start with your commander<\/strong>/);
+  assert.match(entrance, /className="decks-cta entrance-begin"/);
   assert.match(entrance, /setChamber\("commission"\)/);
   assert.match(entrance, /setBuildPath\("discover"\)/);
   assert.match(entrance, /aria-label="How a first deck starts"/);
@@ -35,8 +36,11 @@ test("secondary links are an unnumbered row to different destinations", () => {
   assert.doesNotMatch(journey, /<b>|[123]/);
   for (const source of [chrome, learn, report, entrance]) {
     assert.doesNotMatch(source, /<b>1<\/b><span>Start with your commander/);
+  }
+  for (const source of [chrome, learn, report]) {
     assert.doesNotMatch(source, />Start with your commander</);
   }
+  assert.match(entrance, /<strong>Start with your commander<\/strong>/);
   assert.match(entrance, /SecondaryJourney/);
   assert.match(entrance, /onBuildFromList=\{\(\) => beginFreeDecklist\("complete"\)\}/);
   assert.match(session, /intent !== "list"/);

@@ -66,6 +66,7 @@ export default async function CommanderGuidePage({ params }: { params: Promise<{
 
   return (
     <main className="legal-page forge-atmosphere commander-page">
+      <link rel="preload" as="image" href={card.image_uris.normal} fetchPriority="high" />
       <SiteHeader current="commanders" />
       <div className="legal-shell">
         <PageTrail crumbs={[{ href: "/", label: "Explore" }, { href: "/commanders", label: "Commander guides" }, { label: card.name }]} />
@@ -77,7 +78,7 @@ export default async function CommanderGuidePage({ params }: { params: Promise<{
           <div className="commander-hero">
             <div className="commander-card-stack">
               <img className="commander-card-back" src="/assets/mtg/card-back.webp" alt="" />
-              <img className="commander-card-face" src={card.image_uris.normal} alt={`${card.name} card`} />
+              <img className="commander-card-face" src={card.image_uris.normal} alt={`${card.name} card`} fetchPriority="high" />
             </div>
             <div className="commander-hero-identity">
               <span className="commander-mana-cost"><ManaText text={card.mana_cost} /></span>

@@ -6,8 +6,9 @@ const entrance = await readFile(new URL("../app/components/forge/entrance-chambe
 const commission = await readFile(new URL("../app/components/forge/commission-chamber.tsx", import.meta.url), "utf8");
 
 test("entry leads with one guided action and keeps the other two ways to begin as secondary links", () => {
-  assert.match(entrance, /title="Start with your commander"/);
-  assert.equal([...entrance.matchAll(/<ForgeCommissionCard/g)].length, 1, "exactly one primary call to action");
+  assert.match(entrance, /<strong>Start with your commander<\/strong>/);
+  assert.equal([...entrance.matchAll(/className="decks-cta entrance-begin"/g)].length, 1, "exactly one primary call to action");
+  assert.match(entrance, />\s*Begin\s*</);
   assert.match(entrance, /Have a partial list\? Review it step by step/);
   assert.match(entrance, /Open an empty decklist/);
   assert.doesNotMatch(entrance, /fill the open slots/);

@@ -230,7 +230,8 @@ test("a pasted decklist reveals its complete deck immediately; a fresh build nev
 // explicit starting points, each a single focused screen.
 test("turns new-deck setup into three explicit starting paths, led by one primary action", () => {
   assert.match(forgeTypes, /export type BuildPath = "scratch" \| "complete" \| "discover";/);
-  assert.match(entranceChamber, /title="Start with your commander"/);
+  assert.match(entranceChamber, /<strong>Start with your commander<\/strong>/);
+  assert.match(entranceChamber, /className="decks-cta entrance-begin"/);
   assert.match(entranceChamber, /Have a partial list\? Review it step by step/);
   assert.match(entranceChamber, /Open an empty decklist/);
   for (const path of ["scratch", "complete", "discover"]) {

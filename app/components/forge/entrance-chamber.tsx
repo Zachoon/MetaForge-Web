@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { ManaRow, SetMark } from "../mana-symbols";
 import { HeroAnvil } from "../hero-anvil";
 import { SecondaryJourney } from "../site-chrome";
-import { ForgeCommissionCard } from "./forge-commission-card";
 import type { MotionMode } from "./forge-ceremony";
 import { ForgeRune } from "./forge-motion-flourishes";
 import { PlayerCompassCard } from "./player-compass-card";
@@ -113,14 +112,15 @@ export function EntranceChamber() {
         {/* The primary path is guided. An empty or partial list opens the
             decklist with coaching off until the player asks for it. */}
         <div className="entrance-actions entrance-actions-primary">
-          <ForgeCommissionCard
-            eyebrow="GUIDED DECK BUILDING"
-            title="Start with your commander"
-            description="You choose every card. The coach says why."
-            cta="Begin →"
-            tone="ember"
-            motionMode={motionMode}
-            onActivate={() => {
+          <p className="entrance-begin-lead">
+            <small>GUIDED DECK BUILDING</small>
+            <strong>Start with your commander</strong>
+            <span>You choose every card. The coach says why.</span>
+          </p>
+          <button
+            type="button"
+            className="decks-cta entrance-begin"
+            onClick={() => {
               setDeck("");
               setReviewFocus("");
               setSelectedCommander(null);
@@ -130,7 +130,9 @@ export function EntranceChamber() {
               setBuildPath("discover");
               setChamber("commission");
             }}
-          />
+          >
+            Begin
+          </button>
         </div>
         {/* A finished deck goes to Deck Check: a read-only coaching report
             that runs in the browser for any visitor, no account needed. */}

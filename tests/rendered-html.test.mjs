@@ -205,7 +205,7 @@ test("serves Deck Check to anonymous visitors and links every analyze entry poin
   assert.match(html, /aria-label="Sample decks"/);
   assert.match(html, /Ezuri elves/);
   assert.match(html, /Only card names are sent to Scryfall/);
-  assert.match(html, /<a[^>]+href="\/deck-check"[^>]*>Analyze<\/a>/i);
+  assert.match(html, /<a[^>]+href="\/deck-check"[^>]*>Check a list<\/a>/i);
 
   const home = await (await render()).text();
   assert.match(home, /For Commander players\./);
