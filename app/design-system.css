@@ -120,9 +120,9 @@ body {
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  color: var(--mf-ivory);
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  color: #f3efe6;
+  font: 400 16px/1 Anton, Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0.08em;
   text-decoration: none;
   white-space: nowrap;
 }
