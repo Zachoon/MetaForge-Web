@@ -211,7 +211,6 @@ export default function PlayerProfile() {
   return (
     <main className="profile-page forge-atmosphere">
       <header>
-        <a href="/" className="profile-brand"><i>MF</i><span>METAFORGE</span></a>
         <div>
           <small>YOUR RECORD</small>
           <h1>Forge Mastery</h1>
