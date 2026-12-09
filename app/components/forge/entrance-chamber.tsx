@@ -10,6 +10,7 @@ import { ForgeRune } from "./forge-motion-flourishes";
 import { PlayerCompassCard } from "./player-compass-card";
 import { SampleWalkthrough } from "./sample-walkthrough";
 import { useForgeSession } from "../../forge-session-context";
+import { HoloField } from "../hologram-forge";
 
 // The still forge is the first paint. The ember and aperture films are about
 // 3MB, so they stay out of the document until a real gesture. Reduced motion
@@ -90,6 +91,7 @@ export function EntranceChamber() {
   return (
     <section className="forge-entrance">
       <div className="entrance-stage">
+      <HoloField className="holo-hero-field holo-field-hero" />
       <HeroAnvil motionMode={motionMode} />
       <div className="entrance-copy">
         <span className="forge-eyebrow">
